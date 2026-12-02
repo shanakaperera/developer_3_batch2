@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?<preview>preview-[a-zA-Z0-9-]+)\\.(?:b[0-9]+\\.)?dev[0-9]+\\.mustmade\\.com$"
+        }
+      ],
+      "destination": "/:preview/index.html"
+    },
+    {
+      "source": "/:path((?!preview-|_vercel/|\\.well-known/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?<preview>preview-[a-zA-Z0-9-]+)\\.(?:b[0-9]+\\.)?dev[0-9]+\\.mustmade\\.com$"
+        }
+      ],
+      "destination": "/:preview/:path"
+    },
+    {
+      "source": "/:preview(preview-[a-zA-Z0-9-]+)/:path((?!.*\\.[a-zA-Z0-9]+$).*)",
+      "destination": "/:preview/index.html"
+    }
+  ]
+}
